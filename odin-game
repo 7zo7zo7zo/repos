@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+session="odin-game"
+dir="$XDG_PROJECTS_DIR/odin-game"
+
+# Create session and windows
+tmux new-session -d -s "$session" -c "$dir"
+tmux new-window  -t "$session" -c "$dir"
+
+# Window 1 (editor)
+tmux send-keys -t "$session:1" 'nvim ./src' C-m
+tmux rename-window -t "$session:1" editor
+
+# Window 2 (shell)
+tmux rename-window -t "$session:2" shell
+
+# Select window
+tmux select-window -t "$session:editor"
